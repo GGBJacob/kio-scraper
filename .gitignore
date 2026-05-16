@@ -1,0 +1,24 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+
+
+# =========================
+# IDEs / Editors
+# =========================
+.idea/
+.vscode/
+
+
+# =========================
+# Scraped / generated data
+# =========================
+data/html/
+data/parsed
+data/results.jsonl
