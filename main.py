@@ -3,8 +3,9 @@ import json
 from pathlib import Path
 
 from parsers.html_parser import *
+from records.ExtractionReport import *
 
-INPUT_DIR = Path("data/html")
+INPUT_DIR = Path("data/html/test")
 OUTPUT_DIR = Path("data/parsed")
 OUTPUT_FILE = Path("data/results.jsonl")
 KIO_PATH = Path("data/kio_orzeczenia.json")
@@ -43,14 +44,15 @@ def load_kio(path: Path):
 
 
 def join_datasets(kio_api, parsed):
-    result = kio_api
+    result = kio_api if kio_api is not None else {}
 
     result["protokolant"] = parsed["protokolant"]
     result["text"] = {
-        "tresc":parsed["tresc"],
-        "uzasadnienie":parsed["uzasadnienie"]
+        "tresc": parsed["tresc"],
+        "uzasadnienie": parsed["uzasadnienie"]
     }
     return result
+
 
 def process_file(path: Path, kio_map: dict):
     html = read_html(path)
@@ -59,8 +61,6 @@ def process_file(path: Path, kio_map: dict):
 
     judgment_id = int(path.name.split(".")[0])
 
-    report = build_report(judgment_id, parsed)
-
     parsed = join_datasets(kio_map.get(judgment_id), parsed)
     out_path = output_path(judgment_id)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -68,16 +68,13 @@ def process_file(path: Path, kio_map: dict):
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(parsed, f, ensure_ascii=False, indent=2)
 
+    report = build_report(judgment_id, parsed)
 
     record = {
         "id": judgment_id,
         "report": {
             "ok": report.ok,
             "warnings": report.warnings,
-            "has_tresc": report.has_tresc,
-            "has_uzasadnienie": report.has_uzasadnienie,
-            "has_judges": report.has_judges,
-            "has_protokolant": report.has_protokolant,
         }
     }
 
