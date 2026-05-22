@@ -5,7 +5,7 @@ from pathlib import Path
 from parsers.html_parser import *
 from records.ExtractionReport import *
 
-INPUT_DIR = Path("data/html/test")
+INPUT_DIR = Path("data/html")
 OUTPUT_DIR = Path("data/parsed")
 OUTPUT_FILE = Path("data/results.jsonl")
 KIO_PATH = Path("data/kio_orzeczenia.json")
@@ -47,10 +47,11 @@ def join_datasets(kio_api, parsed):
     result = kio_api if kio_api is not None else {}
 
     result["protokolant"] = parsed["protokolant"]
-    result["text"] = {
-        "tresc": parsed["tresc"],
+    result["tresc"] = {
+        "wyrok": parsed["tresc"],
         "uzasadnienie": parsed["uzasadnienie"]
     }
+    result["przepisy"] = parsed["przepisy"]
     return result
 
 

@@ -17,10 +17,11 @@ FIELD_RULES = {
     "sklad_sedziowski":None,
     "przewodniczacy":None,
     "protokolant":None,
-    "text": {
-        "tresc": "missing_tresc",
+    "tresc": {
+        "wyrok": "missing_tresc",
         "uzasadnienie": "missing_uzasadnienie"
-    }
+    },
+    "przepisy":None
 }
 
 
